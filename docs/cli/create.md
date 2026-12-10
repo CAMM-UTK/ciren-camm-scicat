@@ -10,7 +10,7 @@ $ cammcat create --sourceFolder <path/to/dataset>
 
 Build the metadata record for the given dataset and register it (plus its data
 block) in SciCat. `--sourceFolder` should normally point at data that has
-already been copied into the CAMM repository with [`add`](add.md).
+already been copied into the CAMM data lake with [`add`](add.md).
 
 
 ## Usage
@@ -21,13 +21,15 @@ cammcat create --sourceFolder PATH --datasetName NAME [metadata options] [option
 
 ## Required metadata
 
-These can be supplied as CLI flags, environment variables (`CAMM_<FIELD>`),
-or config-file entries - see [Configuration](../configuration.md).
+`--sourceFolder` and `--datasetName` are required on the command line. The
+remaining required metadata can be supplied as CLI flags, environment
+variables (`CAMM_<FIELD>`), or config-file entries - see
+[Configuration](../configuration.md).
 
 |  Flag                             |  Description 
 | ---                               | ---
-|  `--sourceFolder PATH`            |  Directory containing the dataset's files. 
-|  `--datasetName NAME`             |  Human-readable dataset name. Pass `.` to use the basename of `--sourceFolder`. 
+|  `--sourceFolder PATH`            |  Directory containing the dataset's files. Required on the command line. 
+|  `--datasetName NAME`             |  Human-readable dataset name. Required on the command line. Pass `.` to use the basename of `--sourceFolder`. 
 |  `--contactEmail EMAIL`           |  Contact email for the dataset. 
 |  `--creationLocation TEXT`        |  Where the data was created. 
 |  `--owner NAME`                   |  Dataset owner. 
@@ -50,10 +52,10 @@ Run `cammcat create --help` for the complete, current list.
 
 |  Option                                       |  Description 
 | ---                                           | ---
-|  `--chkAlg {sha256}`                          |  Compute checksums for files in the data block using this algorithm, and record them in the metadata record.
-|  `--camm-repository PATH` (env `CAMM_REPO`)   |  Used to compute `sourceFolder` as a path relative to the repository root. 
+|  `--chkAlg {sha256}`                          |  Compute checksums for files in the data block using this algorithm, and record them in the metadata record. Only `sha256` is implemented. If omitted, no checksums are recorded.
+|  `--datalake PATH` (env `CAMM_DATALAKE`)      |  Data lake root. Used to store `sourceFolder` and data-file paths relative to the data lake instead of as absolute paths. 
 |  `--get-metadata-from-file PATH`              |  Extract scientific metadata automatically from a file and merge it into the dataset. Supports `.cif` and `.nxs` files (see [Supported file types](#supported-metadata-file-types)). 
-|  `--dry-run`, `-n`                            |  Print the dataset and data-block JSON instead of submitting them to SciCat. 
+|  `--dry-run`, `-n`                            |  Global option: print the dataset and data-block JSON instead of submitting them to SciCat. Place it before `create`. 
 
 
 ## What it does
@@ -65,8 +67,9 @@ Run `cammcat create --help` for the complete, current list.
 4. If `--get-metadata-from-file` is given, extracts additional
    `scientificMetadata` from that file and merges it in.
 5. On `--dry-run`, prints the dataset and data block as JSON and exits.
-   Otherwise, logs in to SciCat, creates the dataset, verifies it was created,
-   then creates the original data block, and prints the new dataset's PID.
+   Otherwise, authenticates with SciCat, creates the dataset, verifies it was
+   created, then creates the original data block, and prints the new dataset's
+   PID.
 
 
 ## Supported metadata file types
@@ -86,8 +89,8 @@ Dry run to inspect the generated metadata before submitting:
 
 ```bash
 cammcat --dry-run create \
-  --sourceFolder /camm/repo/ab/cdef.../experiment \
-  --camm-repository /camm/repo \
+  --sourceFolder /camm/datalake/ab/cdef.../experiment \
+  --datalake /camm/datalake \
   --datasetName experiment \
   --contactEmail me@utk.edu \
   --creationLocation "UTK" \
@@ -100,10 +103,10 @@ Create it for real, pulling extra metadata from a CIF file:
 
 ```bash
 cammcat create \
-  --sourceFolder /camm/repo/ab/cdef.../experiment \
-  --camm-repository /camm/repo \
+  --sourceFolder /camm/datalake/ab/cdef.../experiment \
+  --datalake /camm/datalake \
   --datasetName . \
-  --get-metadata-from-file /camm/repo/ab/cdef.../experiment/structure.cif \
+  --get-metadata-from-file /camm/datalake/ab/cdef.../experiment/structure.cif \
   --contactEmail me@utk.edu \
   --creationLocation "UTK" \
   --owner "Your Name" \

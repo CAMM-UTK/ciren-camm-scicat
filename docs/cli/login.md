@@ -21,8 +21,12 @@ cammcat login
 
 Uses `--scicat-base-url` / `CAMM_BASE_URL`, plus one of:
 
-- `CAMM_TOKEN`
+- `CAMM_TOKEN` (preferred; takes precedence when both are set)
 - `CAMM_USERNAME` + `CAMM_PASSWORD`
+
+These values can also come from the config file. With a token, `login` sends a
+test request to SciCat to verify the token. With a username/password pair, it
+exchanges the credentials for a token via LDAP.
 
 See [Configuration](../configuration.md) for details. On failure, an
 authentication error is raised with details from the SciCat server.

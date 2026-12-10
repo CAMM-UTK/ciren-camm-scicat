@@ -5,7 +5,7 @@ layout: default
 ---
 
 ```
-$ cammcat list-files <pid>
+$ cammcat list-files <pid> [<pid> ...]
 ```
 
 List the files recorded in the original data block(s) for one or more
@@ -14,11 +14,11 @@ datasets.
 ## Usage
 
 ```bash
-cammcat list-files [dataset_id ...]
+cammcat list-files <dataset_id> [dataset_id ...]
 ```
 
-- `dataset_id` - zero or more dataset PIDs. If none are given, no PIDs will
-  be queried (pass the PIDs you want explicitly).
+- `dataset_id` - one or more dataset PIDs. At least one PID is required; the
+  command raises an error if none are given.
 
 ## Output
 

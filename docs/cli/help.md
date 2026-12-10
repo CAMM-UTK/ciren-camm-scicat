@@ -5,10 +5,10 @@ layout: default
 ---
 
 ```
-$ cammcat help
+$ cammcat help [settings|format]
 ```
 
-Show information about available settings.
+List recognized setting and metadata field names.
 
 ## Usage
 
@@ -16,12 +16,15 @@ Show information about available settings.
 cammcat help [settings|format]
 ```
 
-- `settings` - resolve and print the fully merged settings currently in
-  effect (CLI flags + environment variables + config file).
-- `format` - print the full list of recognized setting/metadata field
-  names (e.g. for use in a config file or as `CAMM_<NAME>` environment
-  variables). These can be used as values for the `list
-  [--field|--format]` command.
+- `settings` - print the names of all settings recognized by `cammcat`
+  (client settings, data lake, and dataset metadata fields), one per line.
+  This lists names only, not their values. Use
+  [`cammcat config list --all`](config.md) to see current values.
+- `format` - print only the dataset metadata field names that can be used
+  with `cammcat list --fields` (for example in a config file or as
+  `CAMM_<NAME>` environment variables).
+
+With no topic, `help` prints nothing.
 
 ## Examples
 

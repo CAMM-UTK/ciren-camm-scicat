@@ -4,31 +4,49 @@ parent: CLI Reference
 layout: default
 ---
 
-`$ cammcat config`
+`$ cammcat config list`
 
-Inspect settings defined in a config file.
+Inspect configuration settings. The `config` command itself is not
+implemented; use the `list` subcommand.
 
 ## Usage
 
 ```bash
-cammcat --config-file PATH config list
+cammcat --config-file PATH config list [--all]
 ```
 
-`--config-file` is a global flag (see [Configuration](../configuration.md)); it
-must be provided (or set via `CAMM_CONFIG_FILE`) for `config list` to have
-anything to show.
+`--config-file` is a global flag (see [Configuration](../configuration.md)). It
+can also be set via `CAMM_CONFIG_FILE`.
 
 ## Subcommands
 
 `$ cammcat config list`
 
-Prints every non-empty setting from the config file, one per line, as
-`key=value`.
+By default, prints only the non-empty settings defined in the config file, one
+per line, as `key=value`, sorted by key.
 
-## Example
+- If `--config-file` is not set, a warning is printed.
+- If the config file does not exist, a `FileNotFoundError` is raised.
+- `token` and `password` are printed as `<redacted>`.
+
+`$ cammcat config list --all`
+
+Prints the fully merged settings (config file + environment variables + CLI
+flags), excluding unset values. Use this to see the values that commands will
+actually use.
+
+## Examples
+
+Show only what is in the config file:
 
 ```bash
 cammcat --config-file camm_config.py config list
+```
+
+Show all settings currently in effect:
+
+```bash
+cammcat --config-file camm_config.py config list --all
 ```
 
 <!-- END -->

@@ -23,6 +23,8 @@ cammcat model --dump-schema
 | ---                | ---
 |  `--dump-schema`   |  Print the JSON Schema for `CAMMDataset` to stdout. 
 
+Without `--dump-schema`, the command prints nothing.
+
 This is primarily useful for integrating with other tools (e.g. generating
 forms or validating metadata files) or for understanding exactly which fields
 and types are expected.

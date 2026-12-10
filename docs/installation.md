@@ -6,13 +6,15 @@ nav_order: 2
 
 # Installation
 
-`cammcat` is a standard Python package (`src/` layout) with the following
-dependencies:
+`cammcat` is a standard Python package (`src/` layout) that requires Python
+3.14 or newer. Its dependencies are:
 
 - [pyscicat](https://github.com/SciCatProject/pyscicat)
 - [pydantic](https://docs.pydantic.dev/)
 - [gemmi](https://gemmi.readthedocs.io/) (for CIF files)
 - [h5py](https://www.h5py.org/) (for NeXus/HDF5 files)
+- [PyYAML](https://pyyaml.org/)
+- [requests](https://requests.readthedocs.io/)
 
 
 <!-- [TODO] fix: h5py install fails -->
@@ -56,7 +58,7 @@ cammcat --help
 ```
 
 Next: [Configuration](configuration.md) to set up your SciCat connection and
-CAMM repository location.
+CAMM data lake location.
 
 
 <!-- END -->

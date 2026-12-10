@@ -22,15 +22,16 @@ cammcat list [options]
 
 |  Option                         |  Description 
 | ---                             | ---
-|  `--fields`, `--format`, `-f`   |  Comma-separated list of dataset fields to print (not case-sensitive). Default: `pid,datasetName`. 
+|  `--fields`, `--format`, `-f`   |  Comma-separated list of dataset metadata fields to print (not case-sensitive). Default: `pid,datasetName`. Use `cammcat help format` to list valid field names. 
 |  `--sep SEP`                    |  Column separator (default: a tab character). 
 |  `--parsable`, `-p`             |  Shortcut for `--sep "|"`.
 
 
 ## Output
 
-The first line printed is the header row (the field names), followed by
-one line per dataset.
+The first line printed is the header row (the canonical field names), followed
+by one line per dataset. If no datasets are found, `list` prints
+`No datasets found.`
 
 
 ## Examples

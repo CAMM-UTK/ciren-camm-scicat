@@ -20,15 +20,15 @@ list of options for that command.
 
 | Command                                | Purpose 
 | ---                                    | ---
-| [`cammcat add`](add.md)                | Copy a dataset (file or folder) into the CAMM data repository, optionally computing/verifying checksums. 
+| [`cammcat add`](add.md)                | Copy a dataset (file or folder) into the CAMM data lake, optionally computing/verifying checksums. 
 | [`cammcat create`](create.md)          | Build dataset metadata and register a new dataset (and its data block) in SciCat. 
 | [`cammcat list`](list.md)              | List datasets already registered in SciCat. 
 | [`cammcat list-files`](list-files.md)  | List the files attached to one or more datasets. 
 | [`cammcat show`](show.md)              | Print the full metadata record for one or more datasets. 
 | [`cammcat login`](login.md)            | Authenticate against SciCat and verify credentials work. 
 | [`cammcat model`](model.md)            | Inspect the dataset's underlying data model (e.g. dump its JSON schema). 
-| [`cammcat config`](config.md)          | Inspect configuration loaded from a config file. 
-| [`cammcat help`](help.md)              | Show available settings and their current resolved values. 
+| [`cammcat config`](config.md)          | Inspect settings from the config file, or all merged settings with `--all`. 
+| [`cammcat help`](help.md)              | List recognized setting and metadata field names. 
 | `cammcat attach`                       | (**Not Implemented**) Attach data files to an existing dataset.
 | `cammcat update`                       | (**Not Implemented**) Update an existing dataset's metadata.
 
