@@ -265,8 +265,41 @@ Output (PID of dataset):
 PID.SAMPLE.PREFIX/6a8afda8-4a15-4935-885a-5a426757a141
 ```
 
-Bugs
-========================================================================
+## Docs
+
+The documentation source lives in [`docs/`][] on `main` and is built with
+Jekyll (`jekyll-theme-cayman`, configured in `docs/_config.yml`). Edit the docs
+in the same pull request as the code change they describe.
+
+[`docs/`]: docs/
+
+**Deployment**
+
+Docs are deployed to GitHub Pages by the [`Deploy docs`][] workflow. It runs
+when a push to `main` changes anything under `docs/` (or the workflow file
+itself), and can also be run manually from the **Actions** tab (**Run
+workflow**).
+
+[`Deploy docs`]: .github/workflows/docs.yml
+
+The repository's Pages source must be set to **GitHub Actions** (Settings >
+Pages > Build and deployment > Source).
+
+**Previewing locally**
+
+```bash
+cd docs
+bundle exec jekyll serve
+```
+
+This requires a local Ruby/Jekyll install and a `Gemfile` that includes
+`github-pages` (see [Jekyll on GitHub Pages][]). Don't commit that `Gemfile` to
+`docs/` unless you intend to change how the site is built.
+
+[Jekyll on GitHub Pages]: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll
+
+
+## Bugs
 
 `pip install pyscicat>=0.4.8`
 : The pypi package was udpated on May 28, 2025; the github repo still shows
@@ -274,8 +307,7 @@ Bugs
 : Solution: use `pip install git+https:https://github.com/SciCatProject/pyscicat`
 
 
-Acknowledgements
-========================================================================
+## Acknowledgements
 
 This material is based upon work suupported by the U.S. National Science
 Foundation (NSF) under Grant OAC-2230106.
