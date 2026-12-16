@@ -1,3 +1,5 @@
+[![Docs site](https://img.shields.io/badge/docs-ciren-camm-scicat-blue?style=for-the-badge)](https://CAMM-UTK.github.io/ciren-camm-scicat/)
+
 # CAMM SciCat
 
 Connect to the scicat frontend in your browser at:
