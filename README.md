@@ -1,4 +1,4 @@
-[![Docs site](https://img.shields.io/badge/docs-ciren_camm_scicat-blue?style=for-the-badge)](https://CAMM-UTK.github.io/ciren-camm-scicat/)
+[![Docs site](https://img.shields.io/badge/docs-ciren_camm_scicat-blue)](https://CAMM-UTK.github.io/ciren-camm-scicat/)
 
 # CAMM SciCat
 
